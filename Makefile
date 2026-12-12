@@ -1,41 +1,59 @@
-# Makefile for Calamares Configuration Editor
+# Makefile for Calamares Configuration (KDE Plasma Edition)
+#
+# This is a configuration package, not a compiled application.
+# Targets install Calamares configuration files and the Plasma theme
+# to the appropriate system directories.
 
-CC = gcc
-CFLAGS = `pkg-config --cflags gtk+-3.0` -Wall -Wextra -O2
-LIBS = `pkg-config --libs gtk+-3.0`
-TARGET = calamares-config-editor
-SRC = calamares-config-editor.c
+PREFIX ?= /usr/local
+ETCDIR = $(DESTDIR)$(PREFIX)/etc/calamares
+PLASMA_DIR = $(DESTDIR)$(PREFIX)/share/plasma/look-and-feel/acreetionos
 
-.PHONY: all clean install run
+BRANDING_DIR = etc/calamares/branding/AcreetionOS
+MODULES_DIR = etc/calamares/modules
+QML_DIR = etc/calamares/qml
+PLASMA_SRC = plasma
 
-all: $(TARGET)
+.PHONY: all install install-config install-plasma clean help
 
-$(TARGET): $(SRC)
-	$(CC) $(SRC) -o $(TARGET) $(CFLAGS) $(LIBS)
+all:
+	@echo "Calamares Configuration (KDE Plasma Edition) - no build required"
+	@echo "Use 'make install' to install configuration files"
 
-run: $(TARGET)
-	./$(TARGET)
+install: install-config install-plasma
 
-install: $(TARGET)
-	install -Dm755 $(TARGET) /usr/local/bin/$(TARGET)
+install-config:
+	@echo "Installing Calamares configuration to $(ETCDIR)"
+	install -Dm644 etc/calamares/settings.conf $(ETCDIR)/settings.conf
+	install -Dm644 etc/calamares/launch.sh $(ETCDIR)/launch.sh
+	install -Dm644 etc/calamares/splash.png $(ETCDIR)/splash.png
+	install -dm755 $(ETCDIR)/modules
+	install -Dm644 $(MODULES_DIR)/* $(ETCDIR)/modules/
+	install -dm755 $(ETCDIR)/branding/AcreetionOS
+	install -Dm644 $(BRANDING_DIR)/* $(ETCDIR)/branding/AcreetionOS/
+	install -dm755 $(ETCDIR)/qml/calamares/slideshow
+	install -Dm644 $(QML_DIR)/calamares/slideshow/* $(ETCDIR)/qml/calamares/slideshow/
+
+install-plasma:
+	@echo "Installing AcreetionOS Plasma theme to $(PLASMA_DIR)"
+	install -Dm644 $(PLASMA_SRC)/metadata.desktop $(PLASMA_DIR)/metadata.desktop
+	install -Dm644 $(PLASMA_SRC)/colors $(PLASMA_DIR)/colors
 
 clean:
-	rm -f $(TARGET)
+	@echo "Nothing to clean (no build artifacts)"
 
 help:
-	@echo "Calamares Configuration Editor - Build System"
+	@echo "Calamares Configuration (KDE Plasma Edition) - Installer"
 	@echo ""
 	@echo "Targets:"
-	@echo "  make        - Build the application"
-	@echo "  make run    - Build and run the application"
-	@echo "  make install- Install to /usr/local/bin (requires sudo)"
-	@echo "  make clean  - Remove built files"
+	@echo "  make             - Show this help (no build required)"
+	@echo "  make install     - Install Calamares config + Plasma theme to system"
+	@echo "  make clean       - No-op (no build artifacts)"
 	@echo ""
-	@echo "Requirements:"
-	@echo "  - GTK3 development libraries (gtk3 or libgtk-3-dev)"
-	@echo "  - pkg-config"
+	@echo "Installation paths:"
+	@echo "  Calamares config: $(PREFIX)/etc/calamares/"
+	@echo "  Plasma theme:     $(PREFIX)/share/plasma/look-and-feel/acreetionos/"
 	@echo ""
 	@echo "Example:"
-	@echo "  sudo pacman -S gtk3  # Install GTK3 on Arch Linux"
-	@echo "  make                 # Build"
-	@echo "  make run             # Run"
+	@echo "  sudo make install PREFIX=/usr"
+	@echo ""
+	@echo "Then select 'AcreetionOS' in Plasma System Settings > Appearance > Theme."

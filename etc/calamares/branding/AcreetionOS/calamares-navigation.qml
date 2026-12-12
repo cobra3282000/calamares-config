@@ -5,19 +5,21 @@
    This navigation panel is for a "vertical" layout, with
    mouse areas for next and previous and it includes the logo
    plus About & Debug buttons.
+
+   Ported to KDE Plasma: uses Kirigami components and Plasma theme colors.
 */
 import io.calamares.ui 1.0
 import io.calamares.core 1.0
 
 import QtQuick 2.3
-import QtQuick.Controls 2.10
 import QtQuick.Layouts 1.3
+import org.kde.kirigami 2.15 as Kirigami
 
 Rectangle {
     id: navigationBar;
-    color: Branding.styleString( Branding.SidebarBackground );
+    color: Kirigami.Theme.backgroundColor
     height: parent.height;
-    width:64;
+    width: 64;
 
     ColumnLayout {
         id: buttonBar
@@ -26,7 +28,7 @@ Rectangle {
 
         Image {
             Layout.topMargin: 1;
-            Layout.bottomMargin:parent.height / 7;
+            Layout.bottomMargin: parent.height / 7;
             Layout.alignment: Qt.AlignHCenter | Qt.AlignTop
             id: logo;
             width: 62;
@@ -40,7 +42,7 @@ Rectangle {
             id: backArea
             Layout.fillWidth: true;
             Layout.preferredHeight: parent.height / 7;
-            color: mouseBack.containsMouse ? "#e6e9ea" : "#d9dcde";
+            color: mouseBack.containsMouse ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor;
             enabled: ViewManager.backEnabled;
             visible: ViewManager.backAndNextVisible;
 
@@ -53,7 +55,7 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: qsTr("Back")
-                    color: Branding.styleString( !backArea.enabled ? Branding.SidebarBackground : (mouseBack.containsMouse ? Branding.SidebarTextCurrent : Branding.SidebarText ));
+                    color: !backArea.enabled ? Kirigami.Theme.backgroundColor : (mouseBack.containsMouse ? Kirigami.Theme.positiveText : Kirigami.Theme.textColor)
                     font.pointSize : 8
                 }
                 Image {
@@ -73,7 +75,7 @@ Rectangle {
             id: nextArea
             Layout.preferredHeight: parent.height / 7;
             Layout.fillWidth: true
-            color: mouseNext.containsMouse ? "#f4f5f6" : "#e6e9ea";
+            color: mouseNext.containsMouse ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor;
             enabled: ViewManager.nextEnabled;
             visible: ViewManager.backAndNextVisible;
 
@@ -85,7 +87,7 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: qsTr("Next")
-                    color: Branding.styleString( !nextArea.enabled ? Branding.SidebarBackground : (mouseNext.containsMouse ? Branding.SidebarTextCurrent : Branding.SidebarText ));
+                    color: !nextArea.enabled ? Kirigami.Theme.backgroundColor : (mouseNext.containsMouse ? Kirigami.Theme.positiveText : Kirigami.Theme.textColor)
                     font.pointSize : 8
                 }
                 Image {
@@ -105,20 +107,12 @@ Rectangle {
             id: cancelArea
             height: parent.height / 7;
             Layout.fillWidth: true
-            color: mouseCancel.containsMouse ? "#e6e9ea" : "#d9dcde";
+            color: mouseCancel.containsMouse ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor;
 
              /*
              * The ViewManager has settings -- user-controlled via the
              * branding component, and party based on program state --
              * whether the quit button should be enabled and visible.
-             *
-             * QML navigation *should* follow this pattern, but can also
-             * add other qualifications. For instance, you may have a
-             * "finished" module that handles quit in its own way, and
-             * want to hide the quit button then. The ViewManager has a
-             * current step and a total count, so compare them:
-             *
-             * visible: ViewManager.quitVisible && ( ViewManager.currentStepIndex < ViewManager.rowCount()-1);
              */
 
              enabled: ViewManager.quitEnabled;
@@ -140,7 +134,7 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: qsTr("Cancel")
-                    color: Branding.styleString( !cancelArea.enabled ? Branding.SidebarBackground : (mouseCancel.containsMouse ? Branding.SidebarTextCurrent : Branding.SidebarText ));
+                    color: !cancelArea.enabled ? Kirigami.Theme.backgroundColor : (mouseCancel.containsMouse ? Kirigami.Theme.negativeText : Kirigami.Theme.textColor)
                     font.pointSize : 8
                 }
                 Image {
@@ -165,7 +159,7 @@ Rectangle {
             Layout.fillWidth: true;
             height: 35
             Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
-            color: Branding.styleString( mouseAreaDebug.containsMouse ? Branding.SidebarBackgroundCurrent : Branding.SidebarBackground);
+            color: mouseAreaDebug.containsMouse ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor;
             visible: debug.enabled
 
             MouseArea {
@@ -176,7 +170,7 @@ Rectangle {
                 Text {
                     anchors.centerIn: parent
                     text: qsTr("Debug")
-                    color: Branding.styleString( mouseAreaDebug.containsMouse ? Branding.SidebarTextCurrent : Branding.SidebarBackground );
+                    color: mouseAreaDebug.containsMouse ? Kirigami.Theme.positiveText : Kirigami.Theme.backgroundColor
                     font.pointSize : 8
                 }
 
@@ -189,7 +183,7 @@ Rectangle {
             Layout.fillWidth: true;
             height: 35
             Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
-            color: Branding.styleString( mouseAreaAbout.containsMouse ? Branding.SidebarBackgroundCurrent : Branding.SidebarBackground);
+            color: mouseAreaAbout.containsMouse ? Kirigami.Theme.highlightColor : Kirigami.Theme.backgroundColor;
             visible: true
 
             MouseArea {
@@ -205,7 +199,7 @@ Rectangle {
                         delay: 1000
                         text: qsTr("Info about Calamares")
                     }
-                    color: Branding.styleString( mouseAreaAbout.containsMouse ? Branding.SidebarTextCurrent : Branding.SidebarBackgroundCurrent );
+                    color: mouseAreaAbout.containsMouse ? Kirigami.Theme.positiveText : Kirigami.Theme.highlightedText
                     font.pointSize : 8
                 }
 
@@ -214,68 +208,6 @@ Rectangle {
                     var component = Qt.createComponent("about.qml");
                     window = component.createObject();
                     window.show();
-                }
-            }
-        }
-    }
-}
- 72
-branding/calamares/calamares-sidebar.qml
-@@ -0,0 +1,72 @@
-/* Sample of QML progress tree.
-   SPDX-FileCopyrightText: 2020 Adriaan de Groot <groot@kde.org>
-   SPDX-FileCopyrightText: 2021 - 2022 Anke Boersma <demm@kaosx.us>
-   SPDX-License-Identifier: GPL-3.0-or-later
-   The progress tree (actually a list) is "horizontal" in this example,
-   with the steps going to the right.
-*/
-import io.calamares.ui 1.0
-import io.calamares.core 1.0
-
-import QtQuick 2.3
-import QtQuick.Layouts 1.3
-import QtQuick.Controls 2.15
-
-Rectangle {
-    id: sideBar;
-    color: Branding.styleString( Branding.SidebarBackground );
-    height: 48;
-    width: parent.width
-
-    RowLayout {
-        anchors.fill: parent;
-        spacing: 2;
-
-        Item {
-            Layout.fillHeight: true;
-        }
-
-        Repeater {
-            model: ViewManager
-            Rectangle {
-                Layout.leftMargin: 0;
-                Layout.fillWidth: true;
-                Layout.alignment: Qt.AlignTop;
-                height: 42;
-                radius: 0;
-                color: Branding.styleString( index == ViewManager.currentStepIndex ? Branding.SidebarBackgroundCurrent : Branding.SidebarBackground );
-
-                Text {
-                    anchors.verticalCenter: parent.verticalCenter;
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    x: parent.x + 12;
-                    color: Branding.styleString( index == ViewManager.currentStepIndex ? Branding.SidebarTextCurrent : Branding.SidebarText );
-                    text: display;
-                    font.pointSize : index == ViewManager.currentStepIndex ? 10 : 9
-                }
-
-                Rectangle {
-                    height: 2
-                    width: 800
-                    anchors.bottom: parent.bottom;
-                    border.color: Branding.styleString(ViewManager.currentStepIndex === index ? Branding.SidebarTextCurrent : (ViewManager.currentStepIndex >= index ? Branding.SidebarTextCurrent : Branding.SidebarBackgroundCurrent))
-                    border.width: 3
-
                 }
             }
         }

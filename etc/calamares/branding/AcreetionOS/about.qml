@@ -5,17 +5,19 @@
  *
  *   Calamares is Free Software: see the License-Identifier above.
  *
- */
+ *   Ported to KDE Plasma: uses Kirigami.Theme colors and Kirigami components.
+*/
 
 import io.calamares.core 1.0
 import io.calamares.ui 1.0
 
-import QtQuick 2.7
-import QtQuick.Controls 2.0
+import QtQuick 2.15
+import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.3
 import QtQuick.Window 2.3
+import org.kde.kirigami 2.15 as Kirigami
 
-ApplicationWindow {
+Kirigami.ApplicationWindow {
     id: about
     visible: true
     width: 760
@@ -25,15 +27,16 @@ ApplicationWindow {
     property var appName: "Calamares"
     property var appVersion: "3.3 RC"
 
+    globalDrawer: Kirigami.GlobalDrawer {}
+
     Rectangle {
         id: textArea
         anchors.fill: parent
-        color: "#f2f2f2"
+        color: Kirigami.Theme.backgroundColor
 
         Column {
             id: column
             anchors.centerIn: parent
-
 
             Rectangle {
                 width: 560
@@ -69,11 +72,11 @@ ApplicationWindow {
                             cursorShape: parent.hoveredLink ? Qt.PointingHandCursor : Qt.ArrowCursor
                         }
 
-                    font.pointSize: 10
-                    anchors.verticalCenterOffset: 10
-                    anchors.horizontalCenterOffset: 40
-                    wrapMode: Text.WordWrap
-                }
+                        font.pointSize: 10
+                        anchors.verticalCenterOffset: 10
+                        anchors.horizontalCenterOffset: 40
+                        wrapMode: Text.WordWrap
+                    }
 
                 Image {
                     id: image
@@ -97,5 +100,4 @@ ApplicationWindow {
             onClicked: about.close();
         }
     }
-
 }

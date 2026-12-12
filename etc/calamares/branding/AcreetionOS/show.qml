@@ -6,10 +6,12 @@
  *
  *   Calamares is Free Software: see the License-Identifier above.
  *
- */
+ *   Ported to KDE Plasma: uses Kirigami theme colors.
+*/
 
-import QtQuick 2.0;
-import calamares.slideshow 1.0;
+import QtQuick 2.15
+import calamares.slideshow 1.0
+import org.kde.kirigami 2.15 as Kirigami
 
 Presentation
 {
@@ -38,6 +40,13 @@ Presentation
             anchors.fill: parent
         }
 
+        Rectangle {
+            anchors.fill: parent
+            color: Kirigami.Theme.backgroundColor
+            opacity: 0.85
+            layer.enabled: true
+            layer.z: 1
+        }
     }
 
     function onActivate() {

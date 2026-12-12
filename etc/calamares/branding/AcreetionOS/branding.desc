@@ -34,7 +34,11 @@ slideshow:               "show.qml"
 
 slideshowAPI: 1
 
+# KDE Plasma theme integration
+# Colors are provided by the AcreetionOS Plasma theme (plasma/colors)
+# and bound via Kirigami.Theme in QML components.
 style:
    SidebarBackground:    "#31313a"
    SidebarText:          "#FFFFFF"
    SidebarBackgroundCurrent: "#ebe0c9"
+plasmaTheme: "acreetionos"
